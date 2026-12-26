@@ -1,0 +1,6 @@
+{
+  "name": "Query Folio",
+  "description": "An editorial PostgreSQL query visualizer that generates realistic relational data from your schema, renders movable tables with row-level join lineage, and steps through every SQL clause.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F4F9;
+  --color-border-hairline: #DCE2EB;
+  --color-border-strong: #1E2430;
+  --color-ink: #1E2430;
+  --color-ink-muted: #5A6475;
+  --color-ink-subtle: #8490A3;
+
+  --color-primary: #DF6441;
+  --color-primary-hover: #C85332;
+  --color-lineage-secondary: #2F6DB5;
+  --color-lineage-null: #C47F17;
+  --color-lineage-error: #C03532;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blueprint square graph paper pattern for non-canvas views */
+.blueprint-grid-bg {
+  background-color: #F8FAFC;
+  background-image:
+    linear-gradient(to right, rgba(203, 213, 225, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(203, 213, 225, 0.35) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* React Flow blueprint canvas styling */
+.react-flow__attribution {
+  display: none !important;
+}
+
+.react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+  border: none !important;
+  background: transparent !important;
+}
+
+.react-flow__node {
+  cursor: grab;
+}
+
+.react-flow__node:active {
+  cursor: grabbing;
+}
+
+.react-flow__edge {
+  pointer-events: none !important;
+}
+
+.react-flow__controls-button {
+  border-color: #E2DBD0 !important;
+  color: #1E2430 !important;
+}
+
+.react-flow__controls-button:hover {
+  background-color: #EFEBE2 !important;
+}
+
+/* Subtle crisp scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Animated dash flow for highlighted lineage threads */
+@keyframes lineageFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.lineage-edge-animated {
+  stroke-dasharray: 6 4;
+  animation: lineageFlow 0.85s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineage-edge-animated {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}

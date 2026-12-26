@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Query Folio — Visual PostgreSQL Query Notebook</title>
+    <meta
+      name="description"
+      content="An editorial PostgreSQL query visualizer that generates realistic relational data from your schema, renders movable tables with row-level join lineage, and steps through every SQL clause."
+    />
+    <meta property="og:title" content="Query Folio — Visual PostgreSQL Query Notebook" />
+    <meta
+      property="og:description"
+      content="Visualize how PostgreSQL joins, filters, and groups transform individual rows across movable archival table cards."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      window.addEventListener('error', function (e) {
+        if (e && typeof e.message === 'string' && e.message.indexOf('ResizeObserver loop') !== -1) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      }, true);
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC] text-[#1E2430] antialiased selection:bg-[#DF6441]/15 selection:text-[#1E2430]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
